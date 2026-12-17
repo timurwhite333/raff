@@ -1,0 +1,158 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101815">
+<meta name="description" content="РАФ — поездки по Ижевску и Удмуртии.">
+<title>РАФ — Такси и трансферы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101815;--paper:#f0eee8;--gold:#c5a879;--muted:#a9b0a8;--line:#ffffff20}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--paper);font-family:"DM Sans",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,89%);margin:auto}
+header{height:82px;position:absolute;inset:0 0 auto;z-index:5;border-bottom:1px solid #ffffff24}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:25px;letter-spacing:7px;font-weight:700}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:34px;font-size:12px;color:#e0e2dc}
+.navlinks a:hover{color:var(--gold)}
+.navcta{font-size:10px;letter-spacing:1.5px;padding:13px 17px;border:1px solid #c5a879a8;color:#f0dfc2}
+.hero{min-height:760px;position:relative;display:flex;align-items:center;overflow:hidden;background:#101815}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,17,14,.97),rgba(10,17,14,.88) 28%,rgba(10,17,14,.35) 62%,rgba(10,17,14,.10)),linear-gradient(0deg,rgba(10,17,14,.78),transparent 42%),url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90") center 54%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:#c5a87988}
+.hero-inner{position:relative;z-index:1;padding:145px 0 75px}
+.overline,.kicker{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(58px,8vw,100px);line-height:1.02;letter-spacing:-2px;margin:28px 0 24px;max-width:680px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero-copy{font-size:15px;line-height:1.9;color:#d2d5ce;max-width:430px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:35px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 23px;font-size:10px;font-weight:700;letter-spacing:1.3px;transition:.25s}
+.btn-main{background:var(--gold);color:#171a15}.btn-main:hover{background:#ddc49b;transform:translateY(-2px)}
+.btn-outline{border:1px solid #ffffff70;color:#fff}
+.hero-bottom{display:flex;gap:55px;flex-wrap:wrap;margin-top:85px}
+.hero-bottom div{border-left:1px solid var(--gold);padding-left:15px}
+.hero-bottom b{display:block;font-family:"Playfair Display",serif;font-size:23px;font-weight:500}
+.hero-bottom small{display:block;margin-top:5px;font-size:9px;letter-spacing:1.5px;color:#c4c9c0}
+.section{padding:105px 0}
+.section-head{max-width:650px;margin-bottom:45px}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(36px,5vw,58px);line-height:1.12;font-weight:500;letter-spacing:-1px;margin:17px 0}
+.lead{font-size:14px;line-height:1.9;color:var(--muted);max-width:570px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.service{padding:30px 28px 34px 0;min-height:190px}
+.service+.service{border-left:1px solid var(--line);padding-left:28px}
+.service-no{font-size:10px;color:var(--gold);letter-spacing:2px}
+.service h3{font-family:"Playfair Display",serif;font-size:25px;font-weight:500;margin:25px 0 12px}
+.service p{font-size:13px;line-height:1.8;color:var(--muted);max-width:300px}
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.about-photo{min-height:470px;position:relative;background:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1300&q=85") center/cover}
+.about-photo:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #c5a87988;z-index:-1}
+.about-copy .lead{margin-top:20px}
+.points{margin-top:32px;display:grid;gap:19px}
+.point{display:flex;gap:15px;align-items:flex-start}
+.point-mark{color:var(--gold);font-size:18px;line-height:1}
+.point b{font-size:13px;font-weight:600}
+.point p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:5px}
+.routes{background:#171f1b}
+.route-list{margin-top:35px;border-top:1px solid var(--line)}
+.route{display:flex;justify-content:space-between;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line)}
+.route span{font-size:10px;color:var(--gold);letter-spacing:1.5px}
+.route b{font-family:"Playfair Display",serif;font-size:21px;font-weight:500}
+.route small{font-size:11px;color:var(--muted)}
+.booking{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:start}
+.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.booking-form input,.booking-form select{width:100%;min-width:0;padding:17px 15px;background:#18231e;border:1px solid #ffffff24;color:var(--paper);font:inherit;font-size:12px;border-radius:0;outline:none}
+.booking-form input:focus,.booking-form select:focus{border-color:var(--gold)}
+.booking-form input::placeholder{color:#9ba59b}
+.wide{grid-column:1/-1}
+.booking-form button{border:0;cursor:pointer;width:100%;margin-top:4px}
+.note{grid-column:1/-1;color:#929d92;font-size:10px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:28px 0}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer p{font-size:9px;color:#9da69d;letter-spacing:1.4px}
+@media(max-width:760px){
+header{height:70px}.navlinks{display:none}.navcta{font-size:9px;padding:11px}
+.hero{min-height:760px}.hero:before{background:linear-gradient(90deg,rgba(10,17,14,.92),rgba(10,17,14,.62) 65%,rgba(10,17,14,.28)),linear-gradient(0deg,rgba(10,17,14,.8),transparent 55%),url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85") 61% center/cover no-repeat}
+.hero-inner{padding:125px 0 60px}h1{font-size:clamp(54px,13vw,78px)}
+.hero-bottom{gap:25px;margin-top:65px}.section{padding:75px 0}
+.services{grid-template-columns:1fr}.service{padding:25px 0;min-height:0}
+.service+.service{border-left:0;border-top:1px solid var(--line);padding-left:0}
+.about{grid-template-columns:1fr;gap:40px}.about-photo{min-height:300px;margin-right:15px}
+.route{gap:12px}.route b{font-size:18px}.route small{display:none}
+.booking{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:430px){.booking-form{grid-template-columns:1fr}.wide,.note{grid-column:auto}.hero-bottom{gap:18px}.hero-bottom b{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#">Р<span>А</span>Ф</a>
+<nav class="navlinks"><a href="#services">Услуги</a><a href="#about">О нас</a><a href="#routes">Маршруты</a><a href="#booking">Заказать</a></nav>
+<a class="navcta" href="#booking">ОБСУДИТЬ ПОЕЗДКУ ↗</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-inner">
+<div class="overline">Ижевск · Удмуртия · Межгород</div>
+<h1>Путь имеет<br><em>значение.</em></h1>
+<p class="hero-copy">РАФ — поездки по городу и за его пределами. Спокойная подача, понятные договорённости и внимание к каждой детали маршрута.</p>
+<div class="actions"><a class="btn btn-main" href="#booking">ЗАКАЗАТЬ ПОЕЗДКУ ↗</a><a class="btn btn-outline" href="#services">НАШИ УСЛУГИ</a></div>
+<div class="hero-bottom">
+<div><b>Ижевск</b><small>ГОРОДСКИЕ ПОЕЗДКИ</small></div>
+<div><b>Удмуртия</b><small>МЕЖДУГОРОДНИЕ МАРШРУТЫ</small></div>
+<div><b>РАФ</b><small>ВАШ МАРШРУТ — НАШЕ ДЕЛО</small></div>
+</div></div></section>
+<section class="section" id="services"><div class="wrap">
+<div class="section-head"><div class="kicker">Что мы предлагаем</div><h2>Поездки под ваши планы</h2><p class="lead">От короткого маршрута по городу до поездки в другой город. Обсудим детали заранее, чтобы дорога прошла спокойно.</p></div>
+<div class="services">
+<article class="service"><div class="service-no">01 / ГОРОД</div><h3>По Ижевску</h3><p>Поездки по городу по предварительной договорённости.</p></article>
+<article class="service"><div class="service-no">02 / МЕЖГОРОД</div><h3>По Удмуртии</h3><p>Маршруты между городами республики. Время и условия согласовываются заранее.</p></article>
+<article class="service"><div class="service-no">03 / ТРАНСФЕР</div><h3>Вокзал и аэропорт</h3><p>Поездки к отправлению и встреча по согласованному времени.</p></article>
+</div></div></section>
+<section class="section" id="about"><div class="wrap about">
+<div class="about-photo" role="img" aria-label="Автомобиль"></div>
+<div class="about-copy"><div class="kicker">О сервисе РАФ</div><h2>Хорошая поездка начинается с деталей.</h2>
+<p class="lead">Важно не только добраться до точки назначения. Важно заранее понимать маршрут, время и условия поездки. Именно на этом строится наш подход.</p>
+<div class="points">
+<div class="point"><span class="point-mark">—</span><div><b>Договорённости заранее</b><p>Обсуждение маршрута и времени до начала поездки.</p></div></div>
+<div class="point"><span class="point-mark">—</span><div><b>Город и межгород</b><p>Можно согласовать поездку по Ижевску или в другой город Удмуртии.</p></div></div>
+<div class="point"><span class="point-mark">—</span><div><b>Индивидуальный маршрут</b><p>Детали поездки уточняются с учётом ваших пожеланий.</p></div></div>
+</div></div></div></section>
+<section class="section routes" id="routes"><div class="wrap">
+<div class="kicker">География поездок</div><h2>Куда направимся?</h2><p class="lead">Примеры направлений из Ижевска. Возможность поездки и стоимость уточняются при обращении.</p>
+<div class="route-list">
+<div class="route"><span>01</span><b>Ижевск — Сарапул</b><small>Удмуртия</small></div>
+<div class="route"><span>02</span><b>Ижевск — Воткинск</b><small>Удмуртия</small></div>
+<div class="route"><span>03</span><b>Ижевск — Глазов</b><small>Удмуртия</small></div>
+<div class="route"><span>04</span><b>Ижевск — Можга</b><small>Удмуртия</small></div>
+</div></div></section>
+<section class="section" id="booking"><div class="wrap booking">
+<div><div class="kicker">Связаться с нами</div><h2>Расскажите о своей поездке.</h2><p class="lead">Заполните форму — она подготовит текст заявки, который можно будет отправить диспетчеру.</p></div>
+<form class="booking-form" id="taxiForm">
+<input id="customer" placeholder="Ваше имя" required>
+<input id="phone" type="tel" placeholder="Номер телефона" required>
+<input id="from" class="wide" placeholder="Откуда забрать?" required>
+<input id="to" class="wide" placeholder="Куда направляемся?" required>
+<select id="kind" class="wide"><option>Городская поездка</option><option>Междугородняя поездка</option><option>Трансфер</option></select>
+<button class="btn btn-main wide" type="submit">ПОДГОТОВИТЬ ЗАЯВКУ ↗</button>
+<p class="note">Демонстрационная форма: заявка пока не отправляется диспетчеру автоматически. Для запуска нужно добавить рабочий номер или мессенджер.</p>
+</form></div></section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="#">Р<span>А</span>Ф</a><p>ПОЕЗДКИ ПО ИЖЕВСКУ И УДМУРТИИ</p><p>© 2026 РАФ</p></div></footer>
+<script>
+document.getElementById('taxiForm').addEventListener('submit',function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value;
+const message=`Заявка РАФ\nИмя: ${v('customer')}\nТелефон: ${v('phone')}\nОткуда: ${v('from')}\nКуда: ${v('to')}\nТип поездки: ${v('kind')}`;
+const w=window.open('','_blank');
+if(w){w.document.write('<meta name="viewport" content="width=device-width"><title>Заявка РАФ</title><pre style="white-space:pre-wrap;font:16px Arial;padding:24px">'+message.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>');}
+else alert(message);
+});
+</script>
+</body>
+</html>
